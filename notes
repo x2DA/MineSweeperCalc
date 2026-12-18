@@ -1,0 +1,12 @@
+TODO
+(Lower - lower prio.)
+
+	meta
+	[ ] Document controls.
+
+	source
+	[ ] Group bounds and functions in a single "button" struct.
+	[ ] Document (& move) functions.
+	[ ] Get module base address dynamically. (Worth it? winxp has no ASLR)
+	[ ] Get addresses by byte signatures.
+
