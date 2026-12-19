@@ -20,23 +20,42 @@
 #define MSC_BUTTON_H
 #include "memory.h"
 #include <stdint.h>
+#include <stddef.h>
 #include <stdbool.h>
 
-typedef struct MSCRect {
+#define MAX_BUTTONS 9
+
+// TODO: Document me.
+
+typedef struct MSCButton {
+	void (*func)(int *op1, int *op2, int *extra);
 	uint8_t x;
 	uint8_t y;
 	uint8_t w;
 	uint8_t h;
-} MSCRect;
+	bool isOp;		///< Used externally.
+} MSCButton;
 
-/**
- * @brief Checks whether a byte appears in a grid.
- * @param grid Grid to check.
- * @param bounds Bounds to check within grid.
- * @param state Byte to search for.
- * @return true if found, false if not found.
- */
-bool MSCExists(uint8_t grid[MS_MIN_HEIGHT][MS_MAX_WIDTH], MSCRect *bounds, uint8_t state);
+extern MSCButton bttnRes;
+
+extern MSCButton bttnMul;
+extern MSCButton bttnAdd;
+extern MSCButton bttnSub;
+
+extern MSCButton bttnPtrSnd;
+extern MSCButton bttnPtrInc;
+extern MSCButton bttnPtrDec;
+
+extern MSCButton bttnDelete;
+extern MSCButton bttnClear;
+
+extern MSCButton *lastOp;
+
+extern MSCButton *buttons[MAX_BUTTONS];
+
+MSCButton *MSCGetPressedButton(uint8_t grid[MS_MIN_HEIGHT][MS_MAX_WIDTH]);
+
+void MSCSetButtonGrid(uint8_t grid[MS_MIN_HEIGHT][MS_MAX_WIDTH]);
 
 #endif
 

@@ -19,6 +19,8 @@
 #ifndef MSC_MEMORY_H
 #define MSC_MEMORY_H
 
+#include <windows.h>
+
 #define MS_MIN_HEIGHT 9
 #define MS_MAX_WIDTH 32	// Rows are split every 32
 // We don't care about the height, since we're not
@@ -56,11 +58,14 @@ enum {
 
 // Meta
 enum { // Exit codes.
-	ERR_NONE			= 0,
+	ERR_NONE		= 0,
 	ERR_NO_PROC		= 1,
 	ERR_OPEN_FAIL	= 2,
 	ERR_NO_MEM		= 4
 };
+
+// TODO: Document me.
+int MSCWinGetProcHandle(const char *winName, HWND *winBuffer, HANDLE *procBuffer);
 
 #endif
 
