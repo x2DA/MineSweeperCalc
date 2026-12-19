@@ -9,7 +9,7 @@ Compiler: TDM gcc 5.1.0
 ## Usage
 Launch Windows XP Minesweeper (`winmine.exe`).  
 Run `msc.exe`.  
-![MSC User Guide](https://github.com/x2DA/MineSweeperCalc/MSCUserGuide.png)
+![MSC User Guide](https://github.com/x2DA/MineSweeperCalc/blob/main/MSCUserGuide.png)
 
 ## Known bugs
 The minesweeper game can be "lost" or "won" preventing usage of the calculator, fixable by clicking the smiley face.  
